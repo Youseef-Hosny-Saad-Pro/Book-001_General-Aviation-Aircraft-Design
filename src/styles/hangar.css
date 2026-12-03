@@ -1,9 +1,9 @@
 /* Ambient depth behind the preserved open-bay hangar. */
-.stage-col {
+.stage-col:not(.is-expanded) {
   position: sticky;
   isolation: isolate;
 }
-.stage-col::before {
+.stage-col:not(.is-expanded)::before {
   content: "";
   position: absolute;
   inset: 6% 4% -4%;

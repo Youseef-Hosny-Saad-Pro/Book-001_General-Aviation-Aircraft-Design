@@ -141,7 +141,7 @@ export function ChapterBlock({ block, ctx }: { block: Block; ctx: LiveContext })
             </thead>
             <tbody>
               {block.rows.map((r, i) => (
-                <tr key={i}>{r.map((c, j) => <td key={j} dir={/[A-Za-z0-9=+−.]/.test(c) ? 'ltr' : 'rtl'}>{c}</td>)}</tr>
+                <tr key={i}>{r.map((c, j) => <td key={j} dir={/[\u0600-\u06FF]/.test(c) ? 'rtl' : /[A-Za-z0-9=+−.]/.test(c) ? 'ltr' : 'rtl'}>{c}</td>)}</tr>
               ))}
             </tbody>
           </table>

@@ -98,7 +98,7 @@ function ChapterCover({
 
       <div className="cover-hint">
         <span className="hint-pulse" />
-        الطائرة على اليسار حيّة. كل شريط تمرير في الفصل يحرّكها فعليًا.
+        الطائرة على اليسار حيّة (Live). كل شريط تمرير في الفصل يحرّكها فعليًا، ويمكنك النقر مرتين عليها لفتحها في نافذة مستقلة.
       </div>
 
       <div className="cover-next-mobile">
@@ -127,6 +127,7 @@ export function App() {
   const articleRef = useRef<HTMLDivElement>(null);
   const progress = useReadingProgress(articleRef);
   const [toast, setToast] = useState<string | null>(null);
+  const [stageExpanded, setStageExpanded] = useState(false);
 
   const config = useSimulation((s) => s.config);
   const flight = useSimulation((s) => s.flight);
@@ -187,7 +188,7 @@ export function App() {
                 <div className="chapter-signoff">
                   <div className="signoff-mark">✈</div>
                   <p>
-                    كل رقم على هذه الصفحة جاء من نفس الحلّال الذي يحرّك الطائرة على اليسار.
+                    كل رقم على هذه الصفحة جاء من نفس الحلّال (Solver) الذي يحرّك الطائرة على اليسار.
                     لا بطاقة تحسب بطريقة، ولا مخطط يرسم بطريقة أخرى.
                   </p>
                 </div>
@@ -228,8 +229,20 @@ export function App() {
           ) : null}
         </div>
 
-        <aside className="stage-col" aria-label="الحظيرة ثلاثية الأبعاد">
-          <AircraftViewer />
+        <aside
+          className={`stage-col${stageExpanded ? ' is-expanded' : ''}`}
+          aria-label="الحظيرة ثلاثية الأبعاد (3D Hangar)"
+          onClick={(e) => {
+            if (stageExpanded && e.target === e.currentTarget) {
+              setStageExpanded(false);
+            }
+          }}
+        >
+          <AircraftViewer
+            expanded={stageExpanded}
+            onToggleExpand={() => setStageExpanded((v) => !v)}
+            onCloseExpand={() => setStageExpanded(false)}
+          />
         </aside>
       </main>
 

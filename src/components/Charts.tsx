@@ -142,10 +142,10 @@ function ForcesChart({ ctx }: { ctx: LiveContext }) {
   const out = ctx.output;
   const thrust = out.p_avail_w / Math.max(ctx.flight.airspeed_ms, 1);
   const rows = [
-    { label: 'الرفع', sym: 'L', v: out.lift_n, c: '#5b8cf5' },
-    { label: 'الوزن', sym: 'W', v: out.weights.weight_n, c: '#e05a92' },
-    { label: 'الدفع', sym: 'T', v: thrust, c: '#3fc98b' },
-    { label: 'الكبح', sym: 'D', v: out.drag_n, c: '#f0a83f' },
+    { label: 'الرفع (Lift)', sym: 'L', v: out.lift_n, c: '#5b8cf5' },
+    { label: 'الوزن (Weight)', sym: 'W', v: out.weights.weight_n, c: '#e05a92' },
+    { label: 'الدفع (Thrust)', sym: 'T', v: thrust, c: '#3fc98b' },
+    { label: 'الكبح (Drag)', sym: 'D', v: out.drag_n, c: '#f0a83f' },
   ];
   const max = Math.max(...rows.map((r) => r.v), 1);
   return (
@@ -203,11 +203,11 @@ function LiftDistributionChart() {
   ].join(' ');
   return (
     <g>
-      <Grid x0={-half} x1={half} y0={0} y1={clMax} xLabel="y [m] · نصف الباع" yLabel="c_l(y)" xFmt={(v) => v.toFixed(1)} yFmt={(v) => v.toFixed(2)} />
+      <Grid x0={-half} x1={half} y0={0} y1={clMax} xLabel="y [m] · نصف الباع (Semi-span)" yLabel="c_l(y)" xFmt={(v) => v.toFixed(1)} yFmt={(v) => v.toFixed(2)} />
       <path d={area} fill="rgba(91,140,245,.18)" />
       <path d={path(ys.map((y, i) => [y, cls[i]]), -half, half, 0, clMax)} className="series-line" stroke="#5b8cf5" />
       <line x1={sx(-half, -half, half)} y1={sy(config.cl_max_section, 0, clMax)} x2={sx(half, -half, half)} y2={sy(config.cl_max_section, 0, clMax)} className="limit-line" />
-      <text x={sx(half, -half, half) - 4} y={sy(config.cl_max_section, 0, clMax) - 6} className="point-label" textAnchor="end">c_l,max للمقطع</text>
+      <text x={sx(half, -half, half) - 4} y={sy(config.cl_max_section, 0, clMax) - 6} className="point-label" textAnchor="end">c_l,max للمقطع (Section)</text>
     </g>
   );
 }
@@ -243,11 +243,11 @@ function PowerChart() {
       <path d={path(data.map((d) => [d.airspeed_ms, d.p_req_w / 1000]), v0, v1, 0, pMax)} className="series-line" stroke="#f0a83f" />
       <path d={path(data.map((d) => [d.airspeed_ms, d.p_avail_w / 1000]), v0, v1, 0, pMax)} className="series-line dashed" stroke="#3fc98b" />
       <g transform={`translate(${PAD.l + 8},${PAD.t + 4})`}>
-        <rect width="118" height="42" rx="6" className="legend-box" />
+        <rect width="170" height="42" rx="6" className="legend-box" />
         <line x1="10" y1="14" x2="30" y2="14" stroke="#f0a83f" strokeWidth="2" />
-        <text x="36" y="18" className="axis-text">P مطلوبة</text>
+        <text x="36" y="18" className="axis-text">P مطلوبة (Required)</text>
         <line x1="10" y1="31" x2="30" y2="31" stroke="#3fc98b" strokeWidth="2" strokeDasharray="5 4" />
-        <text x="36" y="35" className="axis-text">P متاحة</text>
+        <text x="36" y="35" className="axis-text">P متاحة (Available)</text>
       </g>
     </g>
   );
@@ -263,16 +263,16 @@ function StabilityChart() {
   const macPx = Math.abs(sx(out.wing.mac, 0, L) - sx(0, 0, L));
   return (
     <g>
-      <text x={32} y={36} className="axis-title" textAnchor="start">طول الجسم {fmt(config.fuselage_length_m, 1)} m · الوتر المتوسط {fmt(out.wing.mac, 2)} m</text>
+      <text x={32} y={36} className="axis-title" textAnchor="start">طول الجسم (Fuselage) {fmt(config.fuselage_length_m, 1)} m · الوتر المتوسط (MAC) {fmt(out.wing.mac, 2)} m</text>
       <rect x={sx(0, 0, L)} y={y - 13} width={sx(L, 0, L) - sx(0, 0, L)} height={26} rx={13} className="bar-track" />
       <rect x={xCg} y={y - 34} width={8} height={68} rx={4} fill="#22c55e" />
       <text x={xCg} y={y - 44} className="point-label" textAnchor="middle">CG</text>
       <rect x={xNp} y={y - 34} width={8} height={68} rx={4} fill="#ef4444" />
       <text x={xNp} y={y - 44} className="point-label" textAnchor="middle">NP</text>
       <rect x={xCg} y={y + 48} width={Math.max(1, macPx)} height={5} rx={2} fill="#6fd3c3" opacity={0.7} />
-      <text x={Math.max(32, xCg - 6)} y={y + 72} className="axis-text" textAnchor="start">هامش ساكن {(out.static_margin * 100).toFixed(1)}% MAC</text>
+      <text x={Math.max(32, xCg - 6)} y={y + 72} className="axis-text" textAnchor="start">الهامش الساكن (Static Margin) {(out.static_margin * 100).toFixed(1)}% MAC</text>
       <text x={32} y={232} className="axis-text" textAnchor="start">
-        {out.is_unstable ? '⚠ الهامش سالب: الطائرة غير مستقرة طوليًا' : '✓ الهامش موجب: استقرار طولي ساكن'}
+        {out.is_unstable ? '⚠ الهامش سالب: غير مستقرة طوليًا (Longitudinally Unstable)' : '✓ الهامش موجب: استقرار طولي ساكن (Longitudinally Stable)'}
       </text>
     </g>
   );
@@ -304,13 +304,13 @@ function WingPlanformChart() {
 
   return (
     <g>
-      <text x={W / 2} y={22} className="axis-title" textAnchor="middle">منظر علوي · الباع {fmt(b, 1)} m</text>
+      <text x={W / 2} y={22} className="axis-title" textAnchor="middle">منظر علوي (Top View) · الباع (Span) {fmt(b, 1)} m</text>
       <polygon points={poly} fill="rgba(91,140,245,.18)" stroke="#5b8cf5" strokeWidth={1.6} />
       <line x1={yPix(0)} y1={xPix(xr)} x2={yPix(0)} y2={xPix(xr + cr)} stroke="#f0a83f" strokeWidth={3} />
       <text x={yPix(0) + 8} y={xPix(xr + cr * 0.55)} className="point-label">c_r = {fmt(cr, 2)} m</text>
       <line x1={yPix(half)} y1={xPix(xt)} x2={yPix(half)} y2={xPix(xt + ct)} stroke="#6fd3c3" strokeWidth={3} />
       <text x={yPix(half) - 8} y={xPix(xt + ct) + 18} className="point-label" textAnchor="end">c_t = {fmt(ct, 2)} m</text>
-      <text x={32} y={244} className="axis-text" textAnchor="start">AR = {fmt(out.wing.ar, 2)} · التضييق λ = {fmt(config.taper_ratio, 2)} · الكنف {fmt(config.sweep_qc_deg, 1)}°</text>
+      <text x={32} y={244} className="axis-text" textAnchor="start">AR = {fmt(out.wing.ar, 2)} · التضييق (Taper) λ = {fmt(config.taper_ratio, 2)} · الكنف (Sweep) {fmt(config.sweep_qc_deg, 1)}°</text>
     </g>
   );
 }
@@ -327,7 +327,7 @@ function PanelMeshChart() {
   const gmax = Math.max(...panels.map((p) => Math.abs(p.circulation)), 1e-9);
   return (
     <g>
-      <text x={W / 2} y={22} className="axis-title" textAnchor="middle">خريطة الألواح · الدوران Γ على كل لوح</text>
+      <text x={W / 2} y={22} className="axis-title" textAnchor="middle">خريطة الألواح (Panel Map) · الدوران (Circulation) Γ على كل لوح</text>
       {panels.map((p, i) => {
         const t = Math.abs(p.circulation) / gmax;
         const light = 20 + t * 55;
@@ -347,7 +347,7 @@ function PanelMeshChart() {
           />
         );
       })}
-      <text x={32} y={246} className="axis-text" textAnchor="start">N = {detail.diagnostics.wingPanelCount} لوح · {vlm.span} امتداد × {vlm.chord} وتر</text>
+      <text x={32} y={246} className="axis-text" textAnchor="start">N = {detail.diagnostics.wingPanelCount} لوح (Panels) · {vlm.span} امتداد (Spanwise) × {vlm.chord} وتر (Chordwise)</text>
     </g>
   );
 }

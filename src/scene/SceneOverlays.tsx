@@ -196,7 +196,7 @@ export function ForceVectorOverlay() {
         direction={[0, 0, 1]}
         length={scale(output.lift_n)}
         color="#5b8cf5"
-        label="الرفع L"
+        label="الرفع (Lift) L"
         value={`${fmtInt(output.lift_n)} N`}
       />
       <VectorArrow
@@ -204,7 +204,7 @@ export function ForceVectorOverlay() {
         direction={[0, 0, -1]}
         length={scale(output.weights.weight_n)}
         color="#e05a92"
-        label="الوزن W"
+        label="الوزن (Weight) W"
         value={`${fmtInt(output.weights.weight_n)} N`}
       />
       <VectorArrow
@@ -212,7 +212,7 @@ export function ForceVectorOverlay() {
         direction={[-1, 0, 0]}
         length={scale(thrustN)}
         color="#3fc98b"
-        label="الدفع T"
+        label="الدفع (Thrust) T"
         value={`${fmtInt(thrustN)} N`}
         labelScale={1.0}
         labelPosition={[-0.62, 0, 0.62]}
@@ -222,7 +222,7 @@ export function ForceVectorOverlay() {
         direction={[1, 0, 0]}
         length={scale(output.drag_n)}
         color="#f0a83f"
-        label="الكبح D"
+        label="الكبح (Drag) D"
         value={`${fmtInt(output.drag_n)} N`}
       />
     </group>
@@ -264,12 +264,12 @@ export function AxesOverlay() {
 }
 
 const FOCUS_LABEL: Record<Exclude<ComponentFocus, 'none'>, string> = {
-  wing: 'الجناح الرئيسي',
-  fuselage: 'جسم الطائرة',
-  hTail: 'الذيل الأفقي',
-  vTail: 'الذيل الرأسي',
-  gear: 'العجلات',
-  prop: 'المروحة',
+  wing: 'الجناح الرئيسي (Main Wing)',
+  fuselage: 'جسم الطائرة (Fuselage)',
+  hTail: 'الذيل الأفقي (Horizontal Tail)',
+  vTail: 'الذيل الرأسي (Vertical Tail)',
+  gear: 'العجلات (Landing Gear)',
+  prop: 'المروحة (Propeller)',
 };
 
 export function FocusMarker() {
@@ -389,7 +389,7 @@ export function VlmPanelOverlay() {
       </points>
       <SceneLabel
         position={[config.x_le_root_m + 1.2, -config.span_m * 0.42, 0.7]}
-        text={`${fmt(count, 0)} لوحًا على الجناح · حل VLM حي`}
+        text={`${fmt(count, 0)} لوحًا (Panels) · حل VLM حي`}
         color="#6fd3c3"
         scale={0.86}
       />
